@@ -1,0 +1,90 @@
+import {
+  type CSSVariablesResolver,
+  createTheme,
+  Button,
+  ActionIcon,
+  Paper,
+  Tooltip,
+  TextInput,
+  NumberInput,
+  Select,
+  Slider,
+  Checkbox,
+} from "@mantine/core";
+
+export const theme = createTheme({
+  fontFamily: "Poppins, sans-serif",
+  headings: {
+    fontFamily: "Poppins, sans-serif",
+    fontWeight: "600",
+    sizes: {
+      h1: { fontSize: "clamp(2.25rem, 5vw, 4.5rem)", lineHeight: "1.06" },
+      h2: { fontSize: "1.5rem", lineHeight: "1.2" },
+    },
+  },
+  primaryColor: "inkBlue",
+  primaryShade: 6,
+  colors: {
+    inkBlue: [
+      "#eef2fb",
+      "#dae4f8",
+      "#b5c9ef",
+      "#8ba9e5",
+      "#6088d9",
+      "#3f6dcc",
+      "#2855b5",
+      "#20479b",
+      "#19397e",
+      "#132b61",
+    ],
+    amber: [
+      "#fff9e9",
+      "#fff0ce",
+      "#fce1a1",
+      "#f5ce72",
+      "#edba48",
+      "#e4aa2f",
+      "#d99a21",
+      "#b97f17",
+      "#956311",
+      "#744b0d",
+    ],
+    accentRed: [
+      "#fff0ed",
+      "#f8dcd8",
+      "#f0bcb6",
+      "#e9948d",
+      "#df716a",
+      "#d9524a",
+      "#c83c35",
+      "#ac302b",
+      "#8c2723",
+      "#711d1b",
+    ],
+  },
+  black: "#191919",
+  white: "#ffffff",
+  defaultRadius: "xs",
+  spacing: { xs: "8px", sm: "12px", md: "20px", lg: "28px", xl: "40px" },
+  components: {
+    Button: Button.extend({ defaultProps: { radius: "xs", fw: 500 } }),
+    ActionIcon: ActionIcon.extend({
+      defaultProps: { radius: "xs", variant: "subtle" },
+    }),
+    Paper: Paper.extend({ defaultProps: { radius: "xs" } }),
+    Tooltip: Tooltip.extend({
+      defaultProps: { withArrow: true, openDelay: 250, radius: "xs" },
+    }),
+    TextInput: TextInput.extend({ defaultProps: { radius: "xs" } }),
+    NumberInput: NumberInput.extend({ defaultProps: { radius: "xs" } }),
+    Select: Select.extend({ defaultProps: { radius: "xs" } }),
+    Slider: Slider.extend({ defaultProps: { size: "sm", radius: "xs" } }),
+    Checkbox: Checkbox.extend({ defaultProps: { radius: "xs", size: "sm" } }),
+  },
+});
+
+export const cssVariablesResolver: CSSVariablesResolver = () => ({
+  variables: {},
+  light: { "--mantine-color-body": "#f7f6f2" },
+  dark: {},
+});

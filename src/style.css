@@ -1,0 +1,117 @@
+.app-shell {
+  height: 100dvh;
+  overflow: hidden;
+}
+.app-header {
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+  flex-shrink: 0;
+}
+.practice-workspace {
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+.sheet {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  padding-inline: 12px;
+}
+.sheet svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.sheet .active-note {
+  fill: var(--mantine-color-accentRed-6) !important;
+  stroke: var(--mantine-color-accentRed-6) !important;
+}
+.sheet .active-measure {
+  color: var(--mantine-color-accentRed-6);
+}
+.sheet .active-measure .staff > path,
+.sheet .active-measure .ledgerLines,
+.sheet .active-measure .stem,
+.sheet .active-measure .flag,
+.sheet .active-measure .beam > polygon {
+  color: black;
+  fill: black;
+  stroke: black;
+}
+.sheet .measure {
+  cursor: pointer;
+}
+.parts-panel {
+  width: 340px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  border-left: 1px solid var(--mantine-color-gray-3);
+}
+.transport {
+  border-top: 1px solid var(--mantine-color-gray-3);
+  flex-shrink: 0;
+  padding-bottom: max(var(--mantine-spacing-sm), env(safe-area-inset-bottom));
+}
+.bpm-input input {
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.playback-time {
+  font-variant-numeric: tabular-nums;
+}
+.empty-state {
+  overflow: auto;
+}
+.upload-card {
+  border-bottom: 8px solid var(--mantine-color-accentRed-6);
+}
+@media (max-width: 760px) {
+  .app-header {
+    padding-inline: var(--mantine-spacing-sm);
+  }
+  .score-actions .filename {
+    max-width: 120px;
+  }
+  .parts-panel {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: min(340px, 100%);
+    z-index: 2;
+    box-shadow: var(--mantine-shadow-md);
+  }
+  .transport {
+    padding-inline: var(--mantine-spacing-sm);
+  }
+  .transport-content {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .transport-position {
+    order: -1;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 480px) {
+  .app-header {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .score-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .transport-content {
+    justify-content: center;
+  }
+  .transport-playback,
+  .transport-settings {
+    flex: 1;
+    justify-content: center;
+  }
+}

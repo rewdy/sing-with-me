@@ -1,0 +1,41 @@
+{
+  "name": "sing-with-me",
+  "version": "1.0.0",
+  "description": "100% choir practicing tool. Upload a music xml file, then use the player to play the music, isolate your part, speed up/slow down, and sing along.",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test:e2e": "playwright test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/poppins": "^6.0.0",
+    "@mantine/core": "^9.9.2",
+    "@mantine/hooks": "^9.9.2",
+    "dompurify": "^3.5.2",
+    "fflate": "^0.8.4",
+    "jotai": "^3.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0",
+    "spessasynth_core": "^4.4.16",
+    "spessasynth_lib": "^4.4.13",
+    "verovio": "^6.5.0",
+    "wouter": "^3.13.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

@@ -1,0 +1,44 @@
+# Score Import
+
+## Purpose
+
+Allow singers to load their own MusicXML scores and resume practicing their most recent score locally in the browser.
+
+## ADDED Requirements
+
+### Requirement: Local MusicXML import
+The application SHALL accept uncompressed MusicXML (.musicxml and .xml) and compressed MusicXML (.mxl), render the notation and lyrics, and prepare the score for playback locally without an account, payment, or server-side score processing.
+
+#### Scenario: Import supported score
+- **WHEN** a user selects a valid supported MusicXML file
+- **THEN** the application displays its written notation and lyrics where present and makes playback available
+
+#### Scenario: Import unsupported or invalid file
+- **WHEN** a user selects a malformed, unreadable or unsupported file
+- **THEN** the application displays an understandable error and preserves any previously loaded score and settings
+
+### Requirement: Restore latest score
+The application SHALL retain only the most recently successfully loaded score and its tempo, mixer and notation visibility settings locally on the user's device.
+
+#### Scenario: Return to a saved score
+- **WHEN** a user refreshes or revisits the application with a saved score
+- **THEN** the latest score and saved settings are restored with playback paused
+
+#### Scenario: Replace latest score
+- **WHEN** a different score is successfully loaded
+- **THEN** it replaces the saved score and starts with its own default practice settings
+
+#### Scenario: Clear saved score
+- **WHEN** the user clears the saved score
+- **THEN** its file and practice settings are removed and the application returns to the upload state
+
+#### Scenario: Local storage unavailable
+- **WHEN** local storage cannot be read or written
+- **THEN** the application remains usable for current-session practice and indicates that restoration is unavailable
+
+### Requirement: Browser-based practice
+The application SHALL perform score processing and playback on the user's device and provide usable controls on desktop, iPad and phone-sized displays.
+
+#### Scenario: Practice on iPad
+- **WHEN** a user imports a score in supported iPad Safari and initiates playback
+- **THEN** notation and practice controls remain accessible and playback responds to the user's action
