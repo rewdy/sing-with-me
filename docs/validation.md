@@ -4,7 +4,9 @@
 
 The prototype directly integrates Verovio 6.5.0 (LGPL-3.0-only), SpessaSynth Lib 4.4.13 and Core 4.4.16 (Apache-2.0), with original application code under MIT. It uses a local copy of GeneralUser GS 2.0.3 SoundFont for piano; the [asset license](../public/soundfonts/LICENSE.txt) allows use in software projects and local copies, while noting uncertainties in the provenance of some samples. The bank is 31 MB. Review that provenance and consider a smaller piano-specific bank before public release.
 
-The source for [Verovio 6.5.0](https://github.com/rism-digital/verovio/tree/version-6.5.0), [SpessaSynth Lib](https://github.com/spessasus/spessasynth_lib) and [SpessaSynth Core](https://github.com/spessasus/spessasynth_core) is available upstream. The package lock retains the exact dependency versions. License texts are included under public/licenses. For distribution, publish the corresponding library source and application source/build instructions alongside the static build so recipients can rebuild against modified LGPL-compatible Verovio packages; preserve all applicable third-party notices. The prototype is a local validation build.
+The source for [Verovio 6.5.0](https://github.com/rism-digital/verovio/tree/version-6.5.0), [SpessaSynth Lib](https://github.com/spessasus/spessasynth_lib) and [SpessaSynth Core](https://github.com/spessasus/spessasynth_core) is available upstream. The pnpm lockfile retains the exact dependency versions. License texts are included under public/licenses. For distribution, publish the corresponding library source and application source/build instructions alongside the static build so recipients can rebuild against modified LGPL-compatible Verovio packages; preserve all applicable third-party notices. The prototype is a local validation build.
+
+The interface uses Poppins via Fontsource ([SIL Open Font License 1.1](../public/licenses/Poppins-OFL-1.1.txt)) and Phosphor icons through React Icons ([MIT and icon notices](../public/licenses/React-Icons-MIT-and-icon-notices.txt)). A complete third-party notice review remains part of release preparation.
 
 ## Fixtures and expected results
 
@@ -26,7 +28,7 @@ All fixtures in public/fixtures are original practice exercises.
 
 `pnpm install --frozen-lockfile`, `pnpm dev`, `pnpm test`, `pnpm exec playwright install chromium webkit`, `pnpm test:e2e`, and `pnpm build`.
 
-The validation page loads the SATB exercise directly or accepts a local MusicXML/MXL upload. It has a transport, variable jump distance, tempo slider, mixer, and notation selector. The browser stores the most recent score in IndexedDB.
+The validation page loads the SATB exercise directly or accepts a local MusicXML/MXL upload. The current interface includes the bottom transport, variable jump distance, BPM input, right-side voice mixer, notation selector, zoom and keyboard shortcuts. The browser stores the most recent score in IndexedDB.
 
 ## Results
 
@@ -38,6 +40,12 @@ The validation page loads the SATB exercise directly or accepts a local MusicXML
 - A static production build was served locally and successfully imported and played the SATB fixture. The browser issued no external requests or page errors. Type checking, the unit test and browser checks passed.
 - The initial bundle is approximately 10.6 MB uncompressed (3.9 MB gzip), plus an 815 KB worklet and a 31 MB sound bank. These are important startup and memory considerations for the production design. Vite reports a large-chunk warning and externalizes the Node-only module branch in Verovio; the browser smoke test succeeds.
 
-## Follow-up design session
+## Design-pass verification
 
-Resolve the layout and interaction for transport, variable measure jumps, tempo and mixer controls, the score-following viewport, voice-only notation, and desktop/iPad control placement. The current validation UI intentionally exposes basic functional controls. Evaluate scroll behavior with long, dense real-world user-provided scores and run physical iPad validation before production release.
+The initial design pass is complete. The [design guidelines](design.md) record the agreed visual system and current interactions. At the end of the pnpm migration, the unit test, production build and all 28 Playwright browser cases passed (14 per browser engine). Additional cases cover zoom reflow/restoration, focus mix, keyboard shortcuts, modified parts indicator and reset state. The active SVG staff lines and stems were checked to remain black while noteheads are red.
+
+## Outstanding release work
+
+- Physical iPad Safari validation, particularly first playback, audio interruption, background/foreground transitions and memory use. The WebKit iPad-sized profile is a desktop browser test, not a physical iPad result.
+- Broader compatibility with user-provided choral scores and different MusicXML exporters. Verify dense arrangements, scrolling, reflow, voice ownership and playback duration. The current voice-routing and notation-projection conditions are described in [architecture.md](architecture.md).
+- Bundle and sound bank optimization. Review the sound asset's license/provenance, dependency distribution obligations and startup costs before public deployment. The source license and notices for the current asset are retained locally.

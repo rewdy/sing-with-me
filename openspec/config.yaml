@@ -1,13 +1,18 @@
 schema: spec-driven
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
-# Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
+context: |
+  Sing with Me is a free browser-based choir practice app. MusicXML/MXL is
+  the supported format. Keep processing and the latest score in the browser,
+  with no accounts or backend. Desktop and iPad are the primary design targets,
+  with responsive phone support.
+  Stack: TypeScript, React, Jotai, Wouter, Mantine, Vite, pnpm.
+  Use direct Verovio and SpessaSynth integration. Verify explicit voice
+  ownership and preserve synchronized playback, repeats and seeking.
+  Follow AGENTS.md for working conventions and docs/architecture.md for
+  current engine and persistence decisions. Follow docs/design.md for the
+  established Mantine-first design system and practice controls.
+  The initial validation and visual design pass are complete.
+  See docs/validation.md for test evidence, known limits and licensing.
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
