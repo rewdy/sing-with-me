@@ -19,7 +19,7 @@ Use filled Phosphor icons from `react-icons/pi` (`Pi*Fill`). Icon-only buttons r
 
 ## Empty state
 
-The prominent centered blue upload hero is the primary action. It has a short title, accepted formats, and a large **Load sheet music** button. The red accent is decorative and restrained. The small **Load test score** button is available in development for quick verification.
+The prominent centered blue upload hero is the primary action. It has a short title, accepted formats, and a large **Load sheet music** button. The red accent is decorative and restrained. A compact grid below the hero offers demo scores with title and composer/voicing information. Selecting a title loads the score locally through the normal import and persistence flow. The small **Load test score** button is also available in development for quick verification.
 
 ## Loaded state
 

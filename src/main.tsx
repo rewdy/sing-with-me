@@ -6,6 +6,7 @@ import "@fontsource/poppins/700.css";
 import { theme, cssVariablesResolver } from "./theme";
 import {
   PiMusicNotesFill,
+  PiCaretRightFill,
   PiUploadSimpleFill,
   PiKeyboardFill,
   PiPlayFill,
@@ -46,6 +47,8 @@ import {
   Kbd,
   Indicator,
   VisuallyHidden,
+  SimpleGrid,
+  UnstyledButton,
 } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { Provider, atom, useAtom } from "jotai";
@@ -56,6 +59,24 @@ import { Player } from "./music/player";
 import { clear, restore, save, type SavedScore } from "./music/storage";
 
 const settingsAtom = atom<Settings | null>(null);
+
+const demoScores = [
+  {
+    title: "Amazing Grace",
+    subtitle: "Traditional · SATB",
+    file: "amazing-grace.musicxml",
+  },
+  {
+    title: "Panis angelicus",
+    subtitle: "Claudio Casciolini · 3 voices",
+    file: "panis-angelicus.musicxml",
+  },
+  {
+    title: "For the Love of Cheese",
+    subtitle: "Sing with Me · Original SATB",
+    file: "for-the-love-of-cheese.musicxml",
+  },
+];
 
 function ValidationPage() {
   const [settings, setSettings] = useAtom(settingsAtom);
@@ -252,6 +273,24 @@ function ValidationPage() {
       measure.scrollIntoView({ block: "nearest", inline: "nearest" });
     }
   }, [session, revision]);
+
+  async function loadDemo(file: string, folder = "demos") {
+    const run = ++generation.current;
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch(
+        import.meta.env.BASE_URL + folder + "/" + file,
+      );
+      if (!response.ok) throw new Error("The demo score could not be loaded.");
+      await load(file, await response.arrayBuffer(), undefined, run);
+    } catch {
+      if (run === generation.current) {
+        setError("The demo score could not be loaded. Please try again.");
+        setBusy(false);
+      }
+    }
+  }
 
   function upload(file: File | null) {
     if (!file) return;
@@ -918,18 +957,46 @@ function ValidationPage() {
                 </Text>
               </Stack>
             </Paper>
+            <Stack w="100%" gap="xs" mt="sm">
+              <Text fw={600} size="sm">
+                Try a demo score
+              </Text>
+              <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="xs">
+                {demoScores.map((demo) => (
+                  <UnstyledButton
+                    key={demo.file}
+                    aria-label={`Load ${demo.title}`}
+                    disabled={busy}
+                    onClick={() => void loadDemo(demo.file)}
+                    style={{ width: "100%" }}
+                  >
+                    <Paper withBorder p="sm" h="100%">
+                      <Group justify="space-between" wrap="nowrap" gap="xs">
+                        <Stack gap={4}>
+                          <Text fw={600} size="sm">
+                            {demo.title}
+                          </Text>
+                          <Text size="xs" c="dimmed">
+                            {demo.subtitle}
+                          </Text>
+                        </Stack>
+                        <PiCaretRightFill
+                          color="var(--mantine-color-inkBlue-6)"
+                          size={16}
+                        />
+                      </Group>
+                    </Paper>
+                  </UnstyledButton>
+                ))}
+              </SimpleGrid>
+            </Stack>
             {import.meta.env.DEV && (
               <Button
                 variant="subtle"
                 size="xs"
                 color="gray"
-                onClick={() =>
-                  void fetch(
-                    import.meta.env.BASE_URL + "fixtures/satb.musicxml",
-                  )
-                    .then((r) => r.arrayBuffer())
-                    .then((bytes) => load("satb.musicxml", bytes))
-                }
+                disabled={busy}
+                onClick={() => void loadDemo("satb.musicxml", "fixtures")}
               >
                 Load test score
               </Button>

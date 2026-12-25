@@ -63,6 +63,7 @@
 }
 .empty-state {
   overflow: auto;
+  align-items: safe center;
 }
 .upload-card {
   border-bottom: 8px solid var(--mantine-color-accentRed-6);

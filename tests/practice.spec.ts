@@ -592,3 +592,81 @@ test("parts indicator tracks modified mix and notation visibility", async ({
   await page.getByRole("option", { name: "Full score", exact: true }).click();
   await expect(parts).not.toHaveAttribute("aria-describedby", "parts-modified");
 });
+
+test("public demo scores load with independent voices and restore normally", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const demos = [
+    {
+      title: "Amazing Grace",
+      file: "amazing-grace.musicxml",
+      voices: ["Soprano", "Alto", "Tenor", "Bass"],
+    },
+    {
+      title: "Panis angelicus",
+      file: "panis-angelicus.musicxml",
+      voices: ["Voice I", "Voice II", "Voice III"],
+    },
+    {
+      title: "For the Love of Cheese",
+      file: "for-the-love-of-cheese.musicxml",
+      voices: ["Soprano", "Alto", "Tenor", "Bass"],
+    },
+  ];
+  for (const demo of demos) {
+    await page
+      .getByRole("button", { name: `Load ${demo.title}`, exact: true })
+      .click();
+    await expect(page.getByText(demo.file, { exact: true })).toBeVisible();
+    await expect(page.locator(".sheet .note").first()).toBeVisible();
+    await page.getByRole("button", { name: "Parts", exact: true }).click();
+    await expect(page.getByRole("slider")).toHaveCount(demo.voices.length);
+    for (const voice of demo.voices) {
+      await expect(
+        page.getByRole("slider", { name: voice + " volume" }),
+      ).toBeEnabled();
+    }
+    await expect(
+      page.getByRole("combobox", { name: "Visible notation" }),
+    ).toBeEnabled();
+    if (demo.title !== "For the Love of Cheese") {
+      await page.getByRole("button", { name: "Unload score" }).click();
+      await expect(page.getByText("Try a demo score")).toBeVisible();
+    }
+  }
+  await page.getByRole("button", { name: "Close parts" }).click();
+  await expect(page.locator(".sheet")).toContainText("cheese!");
+  await expect(page.getByText("Saving local practice state…")).toHaveCount(0);
+  await page.reload();
+  await expect(
+    page.getByText("for-the-love-of-cheese.musicxml", { exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Pause", exact: true }),
+  ).toBeVisible({ timeout: 45000 });
+  await expect(page.getByLabel(/^Measure 2 ·/)).toBeVisible({ timeout: 10000 });
+});
+
+test("a failed demo load leaves the upload and retry controls available", async ({
+  page,
+}) => {
+  await page.route("**/demos/amazing-grace.musicxml", (route) =>
+    route.fulfill({ status: 404, body: "Not found" }),
+  );
+  await page.goto("/");
+  await page.getByRole("button", { name: "Load Amazing Grace" }).click();
+  await expect(
+    page.getByText("The demo score could not be loaded. Please try again."),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Load sheet music" }),
+  ).toBeEnabled();
+  await page
+    .getByRole("button", { name: "Load For the Love of Cheese" })
+    .click();
+  await expect(
+    page.getByText("for-the-love-of-cheese.musicxml", { exact: true }),
+  ).toBeVisible();
+});

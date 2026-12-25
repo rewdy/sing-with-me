@@ -26,7 +26,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local address printed by Vite. Upload a score or use **Load test score** in development. The test score is an original SATB exercise.
+Open the local address printed by Vite. Upload a score or choose one of the built-in demos: *Amazing Grace*, *Panis angelicus*, or the original SATB piece *For the Love of Cheese*. See [demo score credits](public/demos/SOURCES.md) for the historical editions. **Load test score** is also available in development for engine validation.
 
 ## Keyboard shortcuts
 
