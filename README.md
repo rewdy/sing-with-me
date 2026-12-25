@@ -1,5 +1,7 @@
 # Sing with Me
 
+**[Try Sing with Me](https://sing-with-me.rewdy.lol/)**
+
 Sing with Me is a free, browser-based choir practice tool. Upload sheet music in MusicXML format, follow the score as it plays, and sing along with piano playback. Practice your own part alone or emphasize it in the ensemble.
 
 Everything runs locally in the browser. No account, payment, or server-side score processing is required.
